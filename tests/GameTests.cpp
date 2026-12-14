@@ -161,6 +161,18 @@ void testPreviousWordsHistory()
     assert(game.getStatus() == Status::Win);
 }
 
+void testCaseInsensitive()
+{
+    Game game("aPpLe");
+
+    game.submitGuess("hOuSe");
+    game.submitGuess("apple");
+
+    assert(game.getStatus() == Status::Win);
+    assert(game.getPreviousWords().at(0) == "HOUSE");
+    assert(game.getPreviousWords().at(1) == "APPLE");
+}
+
 int main()
 {
     testInitialState();
@@ -173,6 +185,7 @@ int main()
     testSubmitAfterWin();
     testSubmitAfterLose();
     testPreviousWordsHistory();
+    testCaseInsensitive();
 
     std::cout << "All tests passed!\n";
 

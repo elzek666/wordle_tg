@@ -13,6 +13,7 @@ class Game{
     public:
         explicit Game(const std::string& word);
 
+        static std::string normalizeWord(const std::string& word);
         void submitGuess(const std::string& word);
         bool isValidWord(const std::string& word) const;
         int getRemainingAttempts() const;

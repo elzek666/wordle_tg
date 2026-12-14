@@ -1,17 +1,23 @@
 #include "Game.h"
+#include <algorithm>
+#include <cctype>
 #include <string>
 
 Game::Game(const std::string& word)
-    :m_word(word)
+    :m_word(normalizeWord(word))
 {}
 
 void Game::submitGuess(const std::string& word){
     if(m_status != Status::InProgress || !isValidWord(word)) return;
-    m_previousWords.push_back(word);
-    if(word == m_word){
+
+    const std::string normalizedWord = normalizeWord(word);
+
+    m_previousWords.push_back(normalizedWord);
+    if(normalizedWord == m_word){
         m_status = Status::Win;
         return;
     }
+    
     if(getRemainingAttempts() == 0){
         m_status = Status::Lose;
     }
@@ -43,4 +49,13 @@ Status Game::getStatus() const{
 
 const std::vector<std::string>& Game::getPreviousWords() const{
     return m_previousWords;
+}
+
+std::string Game::normalizeWord(const std::string& word){
+    std::string result = word;
+    std::transform(result.begin(), result.end(), result.begin(),
+    [](unsigned char c) {
+        return static_cast<char>(std::toupper(c));
+    });
+    return result;
 }
