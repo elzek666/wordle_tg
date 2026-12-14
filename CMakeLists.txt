@@ -10,6 +10,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(GameLogic
     src/Game.cpp
+    src/Dictionary.cpp
+    src/WordUtils.cpp
 )
 
 target_include_directories(GameLogic PUBLIC include)

@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "Dictionary.h"
 #include <iostream>
 #include <stdexcept>
 
@@ -7,7 +8,8 @@
 int main(){
     try {
         std::string guess;
-        Game game("Apple");
+        Dictionary dictionary("data/words.txt");
+        Game game(dictionary.getRandomWord());
 
         while (game.getStatus() == Status::InProgress) {
             std::cout << "Attempts remaining: " << game.getRemainingAttempts() << '\n';

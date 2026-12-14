@@ -1,10 +1,12 @@
 #include "Game.h"
+#include "WordUtils.h"
 #include <algorithm>
 #include <cctype>
 #include <string>
+#include <stdexcept>
 
 Game::Game(const std::string& word)
-    :m_word(normalizeWord(word))
+    :m_word(WordUtils::normalizeWord(word))
 {
     if(!isValidWord(word)) throw std::invalid_argument("Invalid word");
 }
@@ -12,7 +14,7 @@ Game::Game(const std::string& word)
 void Game::submitGuess(const std::string& word){
     if(m_status != Status::InProgress || !isValidWord(word)) return;
 
-    const std::string normalizedWord = normalizeWord(word);
+    const std::string normalizedWord = WordUtils::normalizeWord(word);
 
     m_previousWords.push_back(normalizedWord);
     if(normalizedWord == m_word){
@@ -53,19 +55,10 @@ const std::vector<std::string>& Game::getPreviousWords() const{
     return m_previousWords;
 }
 
-std::string Game::normalizeWord(const std::string& word){
-    std::string result = word;
-    std::transform(result.begin(), result.end(), result.begin(),
-    [](unsigned char c) {
-        return static_cast<char>(std::toupper(c));
-    });
-    return result;
-}
-
 std::array<LetterState, Game::WORD_LENGTH> Game::evaluateGuess(const std::string& word) const{
     if(!isValidWord(word)) throw std::invalid_argument("Invalid word");
 
-    const std::string normalizedWord = normalizeWord(word);
+    const std::string normalizedWord = WordUtils::normalizeWord(word);
     std::array<LetterState, WORD_LENGTH> result;
     result.fill(LetterState::Absent);
 

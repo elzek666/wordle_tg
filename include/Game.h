@@ -29,7 +29,6 @@ class Game{
         const std::vector<std::string>& getPreviousWords() const;
         std::array<LetterState, WORD_LENGTH> evaluateGuess(const std::string& word) const;
     private:
-        [[nodiscard]] static std::string normalizeWord(const std::string& word);
         static constexpr int MAX_ATTEMPTS = 6;
         Status m_status = Status::InProgress;
         const std::string m_word;
