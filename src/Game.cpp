@@ -5,7 +5,9 @@
 
 Game::Game(const std::string& word)
     :m_word(normalizeWord(word))
-{}
+{
+    if(!isValidWord(word)) throw std::invalid_argument("Invalid word");
+}
 
 void Game::submitGuess(const std::string& word){
     if(m_status != Status::InProgress || !isValidWord(word)) return;
@@ -57,5 +59,34 @@ std::string Game::normalizeWord(const std::string& word){
     [](unsigned char c) {
         return static_cast<char>(std::toupper(c));
     });
+    return result;
+}
+
+std::array<LetterState, Game::WORD_LENGTH> Game::evaluateGuess(const std::string& word) const{
+    if(!isValidWord(word)) throw std::invalid_argument("Invalid word");
+
+    const std::string normalizedWord = normalizeWord(word);
+    std::array<LetterState, WORD_LENGTH> result;
+    result.fill(LetterState::Absent);
+
+    std::array<int, ALPHABET_SIZE> remainingLetters{};
+
+    for(std::size_t i = 0; i < WORD_LENGTH; i++){
+        if(normalizedWord[i] == m_word[i]){
+            result[i] = LetterState::Correct;
+        } else {
+            remainingLetters[m_word[i] - 'A']++;
+        }
+    }
+
+    for(std::size_t i = 0; i < WORD_LENGTH; i++){
+        if(result[i] == LetterState::Correct) continue;
+        const int index = normalizedWord[i] - 'A';
+        if(remainingLetters[index] > 0){
+            result[i] = LetterState::Misplaced;
+            remainingLetters[index]--;
+        }
+    }
+
     return result;
 }

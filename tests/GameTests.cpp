@@ -1,6 +1,7 @@
 #include "Game.h"
 #include <cassert>
 #include <iostream>
+#include <stdexcept>
 
 void testInitialState()
 {
@@ -173,6 +174,107 @@ void testCaseInsensitive()
     assert(game.getPreviousWords().at(1) == "APPLE");
 }
 
+void testAllCorrect()
+{
+    Game game("APPLE");
+
+    const auto result = game.evaluateGuess("APPLE");
+
+    for(const auto state : result){
+        assert(state == LetterState::Correct);
+    }
+}
+
+void testAllAbsent()
+{
+    Game game("APPLE");
+
+    const auto result = game.evaluateGuess("BRICK");
+
+    for(const auto state : result){
+        assert(state == LetterState::Absent);
+    }
+}
+
+void testMixedLetters()
+{
+    Game game("APPLE");
+
+    const auto result = game.evaluateGuess("PLANE");
+
+    assert(result[0] == LetterState::Misplaced);
+    assert(result[1] == LetterState::Misplaced);
+    assert(result[2] == LetterState::Misplaced);
+    assert(result[3] == LetterState::Absent);
+    assert(result[4] == LetterState::Correct);
+}
+
+void testDuplicateLetters()
+{
+    Game game("APPLE");
+
+    const auto result = game.evaluateGuess("ALLEY");
+
+    assert(result[0] == LetterState::Correct);
+    assert(result[1] == LetterState::Misplaced);
+    assert(result[2] == LetterState::Absent);
+    assert(result[3] == LetterState::Misplaced);
+    assert(result[4] == LetterState::Absent);
+}
+
+void testCorrectLetterPriority()
+{
+    Game game("APPLE");
+
+    const auto result = game.evaluateGuess("PUPPY");
+
+    assert(result[0] == LetterState::Misplaced);
+    assert(result[1] == LetterState::Absent);
+    assert(result[2] == LetterState::Correct);
+    assert(result[3] == LetterState::Absent);
+    assert(result[4] == LetterState::Absent);
+}
+
+void testEvaluateCaseInsensitive()
+{
+    Game game("aPpLe");
+
+    const auto result = game.evaluateGuess("ApPlE");
+
+    for(const auto state : result){
+        assert(state == LetterState::Correct);
+    }
+}
+
+void testInvalidGameConstructor()
+{
+    bool exceptionThrown = false;
+
+    try {
+        Game game("CAT");
+    }
+    catch (const std::invalid_argument& e) {
+        exceptionThrown = true;
+    }
+
+    assert(exceptionThrown);
+}
+
+void testInvalidEvaluateGuess()
+{
+    Game game("APPLE");
+    bool exceptionThrown = false;
+
+    try {
+        game.evaluateGuess("12345");
+    }
+    catch (const std::invalid_argument& e) {
+        exceptionThrown = true;
+    }
+
+    assert(exceptionThrown);
+}
+
 int main()
 {
     testInitialState();
@@ -186,6 +288,14 @@ int main()
     testSubmitAfterLose();
     testPreviousWordsHistory();
     testCaseInsensitive();
+    testAllCorrect();
+    testAllAbsent();
+    testMixedLetters();
+    testDuplicateLetters();
+    testCorrectLetterPriority();
+    testEvaluateCaseInsensitive();
+    testInvalidEvaluateGuess();
+    testInvalidGameConstructor();
 
     std::cout << "All tests passed!\n";
 
