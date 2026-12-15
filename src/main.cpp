@@ -3,8 +3,6 @@
 #include <iostream>
 #include <stdexcept>
 
-
-
 int main(){
     try {
         std::string guess;
@@ -15,9 +13,12 @@ int main(){
             std::cout << "Attempts remaining: " << game.getRemainingAttempts() << '\n';
             std::cout << "Enter your guess: ";
             if(!std::getline(std::cin, guess)) return 0;
-
             if(!game.isValidWord(guess)){
                 std::cout << "Invalid word. Try again.\n";
+                continue;
+            }
+            if(!dictionary.contains(guess)){
+                std::cout << "Word not found!\n";
                 continue;
             }
 
@@ -48,8 +49,9 @@ int main(){
         } else {
             std::cout << "You lose!\n";
         }
-    } catch (const std::invalid_argument& e) {
-        std::cout << e.what() << '\n';
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
     }
     return 0;
 }

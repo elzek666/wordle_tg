@@ -1,7 +1,5 @@
 #include "Game.h"
 #include "WordUtils.h"
-#include <algorithm>
-#include <cctype>
 #include <string>
 #include <stdexcept>
 

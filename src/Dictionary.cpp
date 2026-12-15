@@ -1,4 +1,5 @@
 #include "Dictionary.h"
+#include "WordUtils.h"
 #include <cstddef>
 #include <fstream>
 #include <stdexcept>
@@ -12,7 +13,8 @@ Dictionary::Dictionary(const std::filesystem::path& path)
 }
 
 bool Dictionary::contains(const std::string& word) const{
-    auto find = std::find(m_words.begin(), m_words.end(), word);
+    std::string normalizedWord = WordUtils::normalizeWord(word);
+    auto find = std::find(m_words.begin(), m_words.end(), normalizedWord);
     bool found = find != m_words.end();
     return found;
 }
@@ -41,7 +43,8 @@ void Dictionary::loadWords(const std::filesystem::path& path)
         if(word.empty()){
             continue;
         }
-        m_words.push_back(word);
+        std::string normalizedWord = WordUtils::normalizeWord(word);
+        m_words.push_back(normalizedWord);
     }
 
     if(m_words.empty()){
