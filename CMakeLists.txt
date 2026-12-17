@@ -24,3 +24,13 @@ target_link_libraries(WordleTests PRIVATE GameLogic)
 
 enable_testing()
 add_test(NAME GameTests COMMAND WordleTests)
+
+add_executable(DictionaryTests tests/DictionaryTests.cpp)
+
+target_link_libraries(DictionaryTests PRIVATE GameLogic)
+
+add_test(NAME DictionaryTests COMMAND DictionaryTests)
+
+set_tests_properties(DictionaryTests PROPERTIES
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+)

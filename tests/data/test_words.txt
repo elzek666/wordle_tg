@@ -1,0 +1,6 @@
+APPLE
+house
+
+Train
+WATER
+LIGHT

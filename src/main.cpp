@@ -1,13 +1,16 @@
 #include "Game.h"
 #include "Dictionary.h"
 #include <iostream>
+#include <string>
 #include <stdexcept>
 
 int main(){
     try {
         std::string guess;
-        Dictionary dictionary("data/words.txt");
-        Game game(dictionary.getRandomWord());
+        const Dictionary answers("data/answers.txt");
+        const Dictionary allowed("data/allowed.txt");
+        const std::string secretWord = answers.getRandomWord();
+        Game game(secretWord);
 
         while (game.getStatus() == Status::InProgress) {
             std::cout << "Attempts remaining: " << game.getRemainingAttempts() << '\n';
@@ -17,7 +20,7 @@ int main(){
                 std::cout << "Invalid word. Try again.\n";
                 continue;
             }
-            if(!dictionary.contains(guess)){
+            if(!allowed.contains(guess)){
                 std::cout << "Word not found!\n";
                 continue;
             }
@@ -47,7 +50,8 @@ int main(){
             std::cout << "Congratulations! You won!\n"
                     << "Attempts used: " << game.getPreviousWords().size() << '\n';
         } else {
-            std::cout << "You lose!\n";
+            std::cout << "You lose!\n"
+            << "The correct word was: " << secretWord << '\n';
         }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
